@@ -43,7 +43,7 @@ jobs:
             service_name: playwright
             build_path: ./playwright
     name: Build ${{ matrix.service_name }}
-    uses: ministryofjustice/opg-github-workflows/.github/workflows/build-multi-architecture-image.yml@11715bf7e74f8c0429fff4c719462a6f5a5582cd # v3.19.22
+    uses: ministryofjustice/opg-github-workflows/.github/workflows/build-multi-architecture-image.yml@3af63e9b78aee88f972b2847ceed1de3b4701502 # v3.19.25
     with:
       image_name: ${{ matrix.image_name }}
       artifact_name: ${{ matrix.service_name }}-multi-arch
@@ -91,7 +91,7 @@ jobs:
 
       - name: ECR Login
         id: login-ecr
-        uses: aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd # v2.1.7
+        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
         with:
           registries: 311462405659
 
