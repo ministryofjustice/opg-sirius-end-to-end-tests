@@ -274,7 +274,7 @@ test.describe(
       await page.getByRole("textbox", { name: "Postcode" }).fill("PS1 2CD");
       await page.getByRole("button", { name: "Save & continue" }).click();
       await expect(
-        page.getByRole("textbox", { name: "Occupation" }),
+        page.getByRole("textbox", { name: "Interpreter required" }),
       ).toBeVisible();
       await page.getByRole("button", { name: "Save & continue" }).click();
       await page.getByLabel("Relationship to client").selectOption("2");
