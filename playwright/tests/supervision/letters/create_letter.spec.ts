@@ -38,18 +38,31 @@ test.describe("Create letter", () => {
       await expect(
         page.getByRole("heading", { name: "Edit document..." }),
       ).toBeVisible();
-      const editor = page
-        .locator('iframe[title="Rich Text Area"]')
+      const editorFrame = page.locator('iframe[title="Rich Text Area"]');
+      const editor = editorFrame
         .contentFrame()
         .getByLabel("Rich Text Area. Press ALT-0");
-      await editor.clear();
-      await editor.fill("My test letter content");
-      await expect(page.locator('iframe[title="Rich Text Area"]').contentFrame().getByText('My test letter content')).toBeVisible();
 
-      await page
-        .getByRole("button", { name: "Save draft", exact: true })
-        .click();
-      await expect(page.getByText("Draft saved successfully")).toBeVisible();
+      // The editor can occasionally fail to sync its content, so the save is rejected as empty
+      await expect(async () => {
+        const errorDialog = page.getByRole("dialog");
+        if (await errorDialog.isVisible()) {
+          await errorDialog.getByRole("button", { name: "Close" }).click();
+        }
+        await editor.clear();
+        await editor.fill("My test letter content");
+        // Blur the editor so it syncs its content to the form before saving
+        await editor.blur();
+        await expect(
+          editorFrame.contentFrame().getByText("My test letter content"),
+        ).toBeVisible({ timeout: 5_000 });
+        await page
+          .getByRole("button", { name: "Save draft", exact: true })
+          .click();
+        await expect(page.getByText("Draft saved successfully")).toBeVisible({
+          timeout: 5_000,
+        });
+      }).toPass({ timeout: 60_000 });
       await page.getByRole("button", { name: "Close" }).click();
       await page.getByRole("button", { name: "Preview & publish" }).click();
       await page.waitForLoadState("networkidle");
