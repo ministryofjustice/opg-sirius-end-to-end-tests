@@ -64,9 +64,9 @@ test.describe(
       await page.locator(".delete").click();
       await page.locator(".dialog-footer > .button").click();
 
-      const contact = page.locator("tab-contact-list .in-page-error-banner");
-      await expect(contact).toBeVisible();
-      await expect(contact).toContainText("This contact cannot be deleted.");
+      const errorBanner = page.locator("tab-contact-list .in-page-error-banner");
+      await expect(errorBanner).toBeVisible();
+      await expect(errorBanner).toContainText("This contact cannot be deleted.");
     });
 
     test("can be deleted", async ({ page }) => {
@@ -76,11 +76,11 @@ test.describe(
       await page.locator(".delete").click();
       await page.locator(".dialog-footer > .button").click();
 
-      const contact = page.locator(
+      const successBanner = page.locator(
         "tab-contact-list > .hook-tab-content > :nth-child(1) > .in-page-banner > .content > h2",
       );
-      await expect(contact).toBeVisible();
-      await expect(contact).toContainText(
+      await expect(successBanner).toBeVisible();
+      await expect(successBanner).toContainText(
         "Mr Ian Contacts has now been deleted",
       );
     });
